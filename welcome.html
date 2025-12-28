@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Upload System</title>
+    <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+    <div class="header">
+        <div class="welcome-message">Welcome, <span id="username">User</span>!</div>
+        <div class="button-container">
+                <button id="logoutBtn" type="button" onclick="myfunction14()">Log out</button>
+        </div>
+    </div>
+
+    <div class="upload-section">
+        <h2>Upload Data File</h2>
+        <button id="uploadBtn"> Browse and Upload Data </button>
+         <input type="file" id="fileInput" placeholder="File">
+        <br><br>
+        <div id="statusMessage" class="status-message"></div>
+    </div>
+
+    <iframe id="Sheet_data" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQOn3iHWjobJLZPyEnmLH7R41Ax4NRi70UYWgQSDhrq-nxAEMclk3gYemdoxBETM94WfJKbsayFRJoD/pubhtml?gid=0&amp;single=true&amp;widget=true&amp;headers=false"></iframe>    
+    
+    <div id="dataDisplay">
+        <h2>Uploaded Data</h2>
+        <div id="tableContainer"></div>
+    </div>
+
+</body>
+</html>

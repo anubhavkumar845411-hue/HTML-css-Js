@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sign up</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <div class="wrapper">
+        <h1>signup</h1>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />  <!--this is for gogle icon -->
+        <form id="signupForm">
+            <div>
+                <label for="first-name-input"><img src="person1.svg" alt="persone"></label>
+                <input  type="text" name="Name" placeholder="first name" id="first-name-input">
+            </div>
+            <div>
+                <label for="first-name-input"><img src="person1.svg" alt="persone"></label>
+                <input  type="email" name="Email" placeholder="Email" id="email-input">
+            </div>
+            <div>
+                <label for="password-input"><img src="lock1.svg" alt="lock"></label>
+                <input  type="password" name="Password" placeholder="password" id="password-input">
+            </div>
+            <div>
+                <label for="confirm-password-input"><img src="lock1.svg" alt="lock"></label>
+                <input  type="password" name="Confirm password" placeholder="confirm-password" id="confirm-password-input">
+            </div>
+            <div>
+                <button type="submit" >sign up</button>
+            </div>
+            <p>-----------or------------</p>
+        </form>
+        <div class="error" style="padding: 20px;color: brown;">
+            <p id="error-message"></p>
+        </div>
+        <div class="icon">
+            <a href="https://www.google.com/"><i class="fab fa-google"></i></a>
+
+            <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+
+            <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p> If you dont have account<a href="S_login.html">login</a></p>
+    </div>
+    <!-- <script type="text/javascript" src="Form_validation.js"></script> -->
+<!-- validation of form -->
+    <script>
+        document.getElementById('signupForm').onsubmit = function(e) {
+            e.preventDefault();
+            const username = document.getElementById('first-name-input').value;
+            const email = document.getElementById('email-input').value;
+            const password = document.getElementById('password-input').value;
+            const confirmpassword = document.getElementById('confirm-password-input').value;
+            const error_message = document.getElementById('error-message').value;
+
+    if (username === '' || username == null) {
+        document.getElementById('error-message').innerHTML = 'Username is required';
+        return;
+    }
+
+    if (email === '' || email == null) {
+         document.getElementById('error-message').innerHTML = 'email is required';
+        return;
+    }
+
+    if(password.length <8){ 
+        document.getElementById('error-message').innerHTML = 'password must be greater than 8 digit';
+        return;
+    }
+
+    if (password === '' || password == null) {
+        document.getElementById('error-message').innerHTML = 'password is required';
+        return;
+    }
+
+    if (confirmpassword === '' || confirmpassword == null) { 
+        document.getElementById('error-message').innerHTML = 'confirm password is required';
+        return;
+    }
+
+    if( password !== confirmpassword){
+        document.getElementById('error-message').innerHTML = 'password and confirm password should be equal';
+        return;
+    }
+
+            window.location.href = 'S_login.html';
+        };
+    </script>
+</body>
+</html>
